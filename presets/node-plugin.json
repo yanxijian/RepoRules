@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "skip_dirs": [
+    ".git",
+    "node_modules",
+    "dist",
+    "build",
+    "coverage",
+    ".venv",
+    "__pycache__"
+  ],
+  "skip_prefixes": [],
+  "skip_globs": [],
+  "encoding": [
+    {
+      "glob": "*.js",
+      "bom": false,
+      "eol": "lf"
+    },
+    {
+      "glob": "*.mjs",
+      "bom": false,
+      "eol": "lf"
+    },
+    {
+      "glob": "*.cjs",
+      "bom": false,
+      "eol": "lf"
+    },
+    {
+      "glob": "*.json",
+      "bom": false,
+      "eol": "lf"
+    },
+    {
+      "glob": "*.md",
+      "bom": false,
+      "eol": "lf"
+    },
+    {
+      "glob": "*.yml",
+      "bom": false,
+      "eol": "lf"
+    },
+    {
+      "glob": "*.yaml",
+      "bom": false,
+      "eol": "lf"
+    },
+    {
+      "glob": "*.svg",
+      "bom": false,
+      "eol": "lf"
+    },
+    {
+      "glob": ".gitignore",
+      "bom": false,
+      "eol": "lf"
+    },
+    {
+      "glob": ".gitattributes",
+      "bom": false,
+      "eol": "lf"
+    },
+    {
+      "glob": ".editorconfig",
+      "bom": false,
+      "eol": "lf"
+    },
+    {
+      "glob": ".githooks/pre-commit",
+      "bom": false,
+      "eol": "lf"
+    },
+    {
+      "glob": ".githooks/commit-msg",
+      "bom": false,
+      "eol": "lf"
+    },
+    {
+      "glob": "LICENSE",
+      "bom": false,
+      "eol": "lf"
+    }
+  ],
+  "width": {
+    "globs": [],
+    "limit": 140,
+    "tab_width": 2
+  },
+  "forbidden": [
+    {
+      "id": "mojibake",
+      "globs": [
+        "*.md"
+      ],
+      "pattern": "(\u00c3|\u00c2|\u00e2\u20ac|\u00ef\u00bc|\u00e3\u20ac)",
+      "message": "mojibake: this file was rewritten through a wrong code page; re-save it as UTF-8"
+    }
+  ],
+  "headers": {
+    "globs": [],
+    "first_line": "#pragma once",
+    "forbid_namespace_using": true
+  },
+  "versions": [],
+  "changelog": {
+    "path": "CHANGELOG.md",
+    "require": "## [Unreleased]",
+    "link_definitions": true
+  },
+  "required_files": [
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "package.json",
+    "repo-rules.json"
+  ],
+  "markdown": {
+    "globs": [
+      "*.md"
+    ],
+    "check_links": true,
+    "languages": {
+      "default": "README.md",
+      "variants": [
+        "README.zh-CN.md",
+        "README.ja.md",
+        "README.ko.md"
+      ],
+      "switch_line": true,
+      "stale": "warning"
+    }
+  },
+  "gitattributes": {
+    "path": ".gitattributes",
+    "required_patterns": [
+      "\\* text=auto",
+      "\\*\\.js\\s+text eol=lf",
+      "\\*\\.json\\s+text eol=lf",
+      "\\*\\.md\\s+text eol=lf"
+    ]
+  },
+  "readme_badges": {
+    "files": [
+      "README.md",
+      "README.zh-CN.md",
+      "README.ja.md",
+      "README.ko.md"
+    ],
+    "min": 3,
+    "require": [
+      "actions/workflows/",
+      "img.shields.io/badge/License"
+    ]
+  },
+  "comments": {
+    "english": true
+  },
+  "commit_message": {
+    "english": true
+  },
+  "actions": {
+    "require": {
+      "actions/checkout": "v7",
+      "actions/setup-node": "v7"
+    },
+    "allow_sha": true
+  }
+}

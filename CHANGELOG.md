@@ -6,6 +6,12 @@ All notable changes to RepoRules are documented here.
 
 ### Added
 
+- `presets/node-plugin.json`: a starting point for Node CLI and plugin projects —
+  `package.json` and the four-language README set required, badge block and
+  language switch line checked, JS/JSON/Markdown pinned to LF without BOM, and
+  Markdown links verified. Nothing is enforced about line width: Node code rarely
+  fits the C++ or Python limits.
+
 - `actions`: pins the major version of each GitHub Action used in the workflows
   (`require`), comparing by major number so `v7.0.1` satisfies `v7`. A SHA pin is
   accepted unless `allow_sha` is false. Unlisted actions are ignored.

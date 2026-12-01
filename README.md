@@ -79,6 +79,7 @@ picks a different checker as the source of truth.
 | `cpp-windows` | Windows/MSVC C++: C/C++ UTF-8 BOM+CRLF, docs CRLF, tooling LF, no `#pragma comment(lib)` |
 | `cpp-library` | Header-only/cross-platform C++ style, similar rules |
 | `python-tool` | Python tooling: all LF, version sync, changelog, README pair |
+| `node-plugin` | Node CLI or plugin: `package.json`, four-language README, changelog, hygiene workflow |
 
 A preset is a starting point. Version sources and project paths are
 project-specific; copy and edit.

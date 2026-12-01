@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 
-<!-- translated-from: README.md sha256:952c131686b4 -->
+<!-- translated-from: README.md sha256:9b45acdd5bb8 -->
 
 リポジトリの規約のうち「人の記憶に頼っている」機械的な部分を、実行できるチェックに変えます。文字コードと改行、桁幅、禁止パターン、ヘッダーの取り決め、バージョンの同期、CHANGELOG の形、必須ファイル、Markdown のリンク、多言語のドキュメントセットが対象です。
 
@@ -74,6 +74,7 @@ python repo_rules.py sync --root ../MyProject --check    # 検査のみ。古い
 | `cpp-windows` | Windows/MSVC の C++：C/C++ は UTF-8 BOM+CRLF、ドキュメントは CRLF、ツール類は LF、`#pragma comment(lib)` を禁止 |
 | `cpp-library` | ヘッダーオンリー／クロスプラットフォーム向けの C++ 流儀。規則は `cpp-windows` とほぼ同じ |
 | `python-tool` | Python ツール：すべて LF、バージョン同期、CHANGELOG、README の対訳 |
+| `node-plugin` | Node CLI／プラグイン：`package.json`、4 言語 README、CHANGELOG、hygiene ワークフロー |
 
 preset は出発点です。バージョンの出どころやパスはプロジェクトごとに違うので、コピーして編集してください。
 

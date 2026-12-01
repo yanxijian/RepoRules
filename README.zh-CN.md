@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 
-<!-- translated-from: README.md sha256:952c131686b4 -->
+<!-- translated-from: README.md sha256:9b45acdd5bb8 -->
 
 把仓库里“靠人记住”的机械规范变成可执行检查：编码与行尾、列宽、禁止模式、头文件约定、版本同步、CHANGELOG、必需文件、Markdown 链接，以及多语言文档集。
 
@@ -74,6 +74,7 @@ python repo_rules.py sync --root ../MyProject --check    # 只检查：有落后
 | `cpp-windows` | Windows/MSVC C++：C/C++ UTF-8 BOM+CRLF，文档 CRLF，工具 LF，禁止 `#pragma comment(lib)` |
 | `cpp-library` | 头文件库/跨平台 C++ 风格，规则与 `cpp-windows` 类似 |
 | `python-tool` | Python 工具：全部 LF，版本同步、CHANGELOG、README 双语互链 |
+| `node-plugin` | Node CLI 或插件：`package.json`、四语言 README、CHANGELOG、hygiene 工作流 |
 
 preset 只是起点。版本号和路径因项目而异，复制后按项目修改。
 

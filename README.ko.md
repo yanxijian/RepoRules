@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 
-<!-- translated-from: README.md sha256:952c131686b4 -->
+<!-- translated-from: README.md sha256:9b45acdd5bb8 -->
 
 저장소 규칙 가운데 "사람 기억에 의존하는" 기계적인 부분을 실행 가능한 검사로 바꿉니다. 인코딩과 줄바꿈, 열 너비, 금지 패턴, 헤더 규약, 버전 동기화, CHANGELOG 형태, 필수 파일, Markdown 링크, 다국어 문서 세트가 대상입니다.
 
@@ -74,6 +74,7 @@ python repo_rules.py sync --root ../MyProject --check    # 검사만. 낡았으�
 | `cpp-windows` | Windows/MSVC C++: C/C++는 UTF-8 BOM+CRLF, 문서는 CRLF, 도구는 LF, `#pragma comment(lib)` 금지 |
 | `cpp-library` | 헤더 온리/크로스 플랫폼 C++ 스타일. 규칙은 `cpp-windows`와 비슷함 |
 | `python-tool` | Python 도구: 전부 LF, 버전 동기화, CHANGELOG, README 대역 |
+| `node-plugin` | Node CLI·플러그인: `package.json`, 4개 언어 README, CHANGELOG, hygiene 워크플로 |
 
 preset은 출발점일 뿐입니다. 버전 출처와 경로는 프로젝트마다 다르니 복사한 뒤 고쳐 쓰세요.
 
