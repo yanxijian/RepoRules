@@ -462,3 +462,36 @@ and a SHA pin when `allow_sha` is true.
 
 Patterns are regular expressions searched in the file. This keeps the
 line-ending policy declared in one place instead of only encoded in the checker.
+
+## `docs`
+
+```json
+"docs": {
+  "globs": ["*.md"],
+  "allow_marker": "doc-ok",
+  "forbid_emoji": true,
+  "sections": [
+    {"path": "README.md", "require": ["Features", "Installation", "Limitations", "License"], "order": true}
+  ]
+}
+```
+
+Two prose-level checks, limited to what a program can decide:
+
+- `forbid_emoji` reports decorative pictographs outside fenced code blocks.
+  Arrows, box drawing and CJK punctuation are not affected. A line carrying
+  `allow_marker` keeps its emoji (release notes, for example).
+- `sections` requires the listed `## ` headings in the given order. It catches a
+  README that silently loses its "Limitations" section or drifts into an ad-hoc
+  layout. List each language variant separately when the headings differ.
+
+This section carries no vocabulary of its own. A document that must not name a
+particular product, an internal codename or a retired URL is expressed with the
+existing `forbidden` rule and a Markdown glob:
+
+```json
+{"id": "unrelated-product", "globs": ["*.md"], "pattern": "...", "message": "..."}
+```
+
+Tone, redundancy and accuracy stay a review question; this section only removes
+the mechanical half.

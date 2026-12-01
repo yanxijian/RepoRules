@@ -97,6 +97,7 @@ project-specific; copy and edit.
 | Required files | `required_files` | LICENSE, README, CHANGELOG, etc. |
 | Markdown | `markdown` | Relative links resolve; language sets are complete and ordered |
 | `.gitattributes` | `gitattributes` | Required regex patterns so the EOL policy is declared |
+| Documentation style | `docs` | Emoji-free prose and a required `## ` section skeleton (phrases reuse `forbidden`) |
 
 `markdown.languages` checks one document set with N ordered variants: every file
 exists, the switch line under the title starts with the current language in bold,

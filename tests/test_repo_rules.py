@@ -145,6 +145,61 @@ class DocumentationTest(RuleTestCase):
         self.assertIn("README.md", problems)
 
 
+class DocsTest(RuleTestCase):
+    def run_check(self, files, **overrides):
+        return repo_rules.Checker(self.config(**overrides)).run(files)
+
+    def test_emoji_is_reported(self) -> None:
+        path = self.write("README.md", "# t\n\nStatus ✅ done\n".encode())
+        report = self.run_check([path], docs={"globs": ["*.md"], "forbid_emoji": True})
+        self.assertIn("docs-emoji", " ".join(report.problems))
+
+    def test_emoji_in_code_fence_is_ignored(self) -> None:
+        path = self.write("README.md", "# t\n\n```\n✅\n```\n".encode())
+        report = self.run_check([path], docs={"globs": ["*.md"], "forbid_emoji": True})
+        self.assertEqual(len(report.problems), 0)
+
+    def test_marker_opts_out(self) -> None:
+        path = self.write("README.md", "# t\n\n✅ doc-ok\n".encode())
+        report = self.run_check([path], docs={"globs": ["*.md"], "forbid_emoji": True})
+        self.assertEqual(len(report.problems), 0)
+
+    def test_emoji_disabled(self) -> None:
+        path = self.write("README.md", "# t\n\n✅\n".encode())
+        report = self.run_check([path], docs={"globs": ["*.md"], "forbid_emoji": False})
+        self.assertEqual(len(report.problems), 0)
+
+    def test_sections_missing(self) -> None:
+        self.write("README.md", "# t\n\n## License\n".encode())
+        report = self.run_check(
+            [],
+            docs={"globs": [], "sections": [{"path": "README.md", "require": ["Features", "License"]}]},
+        )
+        self.assertIn("missing required section", " ".join(report.problems))
+
+    def test_sections_out_of_order(self) -> None:
+        self.write("README.md", "# t\n\n## License\n\n## Features\n".encode())
+        report = self.run_check(
+            [],
+            docs={
+                "globs": [],
+                "sections": [{"path": "README.md", "require": ["Features", "License"], "order": True}],
+            },
+        )
+        self.assertIn("out of order", " ".join(report.problems))
+
+    def test_sections_in_order(self) -> None:
+        self.write("README.md", "# t\n\n## Features\n\n## License\n".encode())
+        report = self.run_check(
+            [],
+            docs={
+                "globs": [],
+                "sections": [{"path": "README.md", "require": ["Features", "License"], "order": True}],
+            },
+        )
+        self.assertEqual(len(report.problems), 0)
+
+
 class LanguagesTest(RuleTestCase):
     """markdown.languages: one document set, N ordered language variants.
 

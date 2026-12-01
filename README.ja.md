@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 
-<!-- translated-from: README.md sha256:9b45acdd5bb8 -->
+<!-- translated-from: README.md sha256:fc16277e6d74 -->
 
 リポジトリの規約のうち「人の記憶に頼っている」機械的な部分を、実行できるチェックに変えます。文字コードと改行、桁幅、禁止パターン、ヘッダーの取り決め、バージョンの同期、CHANGELOG の形、必須ファイル、Markdown のリンク、多言語のドキュメントセットが対象です。
 
@@ -91,6 +91,7 @@ preset は出発点です。バージョンの出どころやパスはプロジ�
 | 必須ファイル | `required_files` | LICENSE、README、CHANGELOG など |
 | Markdown | `markdown` | 相対リンクが解決できること。多言語セットが揃い、順序が正しいこと |
 | `.gitattributes` | `gitattributes` | 改行方針が宣言されていることを確かめる必須の正規表現 |
+| ドキュメントの書き方 | `docs` | 装飾的な絵文字の禁止、`## ` 見出しの骨格と順序（禁止語句は `forbidden` を再利用） |
 
 `markdown.languages` は「1 つの文書セットに N 言語の版がある」場合の規則です。すべての版が存在し、タイトル直下の切り替え行が現在の言語を太字で先頭に置き、設定した順序で他の版へリンクしていることを検査します。出典マーカー付きの翻訳検査（`translated-from`、訳の陳腐化、CJK の折り返し）は `markdown.translations` を使います。
 

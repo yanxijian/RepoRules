@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 
-<!-- translated-from: README.md sha256:9b45acdd5bb8 -->
+<!-- translated-from: README.md sha256:fc16277e6d74 -->
 
 把仓库里“靠人记住”的机械规范变成可执行检查：编码与行尾、列宽、禁止模式、头文件约定、版本同步、CHANGELOG、必需文件、Markdown 链接，以及多语言文档集。
 
@@ -91,6 +91,7 @@ preset 只是起点。版本号和路径因项目而异，复制后按项目修�
 | 必需文件 | `required_files` | LICENSE、README、CHANGELOG 等 |
 | Markdown | `markdown` | 相对链接可解析；多语言文档集齐全且顺序正确 |
 | `.gitattributes` | `gitattributes` | 必需的正则模式，确保行尾标准被声明 |
+| 文档风格 | `docs` | 禁用装饰性 emoji、要求 `## ` 段落骨架与顺序（措辞类禁用复用 `forbidden`） |
 
 `markdown.languages` 面向「一个文档集有 N 个语言版本」：每个版本必须存在，标题下的切换行要以当前语言加粗开头，并按配置顺序链接到其余版本。带来源标记的译文检查（`translated-from`、译文过期、中文换行）用 `markdown.translations`。
 

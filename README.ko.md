@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 
-<!-- translated-from: README.md sha256:9b45acdd5bb8 -->
+<!-- translated-from: README.md sha256:fc16277e6d74 -->
 
 저장소 규칙 가운데 "사람 기억에 의존하는" 기계적인 부분을 실행 가능한 검사로 바꿉니다. 인코딩과 줄바꿈, 열 너비, 금지 패턴, 헤더 규약, 버전 동기화, CHANGELOG 형태, 필수 파일, Markdown 링크, 다국어 문서 세트가 대상입니다.
 
@@ -91,6 +91,7 @@ preset은 출발점일 뿐입니다. 버전 출처와 경로는 프로젝트마�
 | 필수 파일 | `required_files` | LICENSE, README, CHANGELOG 등 |
 | Markdown | `markdown` | 상대 링크가 풀려야 함. 다국어 세트가 빠짐없이 있고 순서가 맞아야 함 |
 | `.gitattributes` | `gitattributes` | 줄바꿈 정책이 선언됐는지 확인하는 필수 정규식 |
+| 문서 스타일 | `docs` | 장식용 이모지 금지, `## ` 섹션 골격과 순서(금지 문구는 `forbidden` 재사용) |
 
 `markdown.languages`는 "문서 하나에 N개 언어판이 있는" 경우를 검사합니다. 모든 판이 존재하고, 제목 바로 아래 전환 줄이 현재 언어를 굵게 맨 앞에 두며, 설정한 순서대로 나머지 판에 링크해야 합니다. 출처 표시가 있는 번역 검사(`translated-from`, 번역 노후화, CJK 줄바꿈)는 `markdown.translations`를 씁니다.
 

@@ -6,6 +6,12 @@ All notable changes to RepoRules are documented here.
 
 ### Added
 
+- `docs`: prose-level checks for the mechanical half of documentation quality —
+  decorative emoji outside fenced code blocks, and a required `## ` section
+  skeleton checked for presence and order. A line can opt out with the
+  `allow_marker` token. Phrases a document must not contain stay in the existing
+  `forbidden` rule with a Markdown glob, so the configuration format does not
+  grow a second vocabulary mechanism.
 - `presets/node-plugin.json`: a starting point for Node CLI and plugin projects —
   `package.json` and the four-language README set required, badge block and
   language switch line checked, JS/JSON/Markdown pinned to LF without BOM, and
